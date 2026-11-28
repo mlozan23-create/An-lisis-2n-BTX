@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funció Derivada</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --paper: #ffffff;
+      --ink: #182033;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-soft: #eef0ff;
+      --line: #e5e7eb;
+      --formula: #e2f0fd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 0%, #e8ebff 0, transparent 32rem),
+        radial-gradient(circle at 90% 10%, #edf5ff 0, transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    .wrapper { max-width: 980px; margin: 0 auto; padding: 34px 20px 70px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 44px clamp(26px, 5vw, 58px);
+      color: white;
+      background: linear-gradient(135deg, rgba(37, 32, 111, 0.75), rgba(91, 92, 226, 0.75)), 
+                  url('Imatges/FonsWeb3.jpg') center/cover no-repeat;
+      box-shadow: 0 24px 60px rgba(45, 43, 130, .20);
+      margin-bottom: 26px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .18);
+      right: -55px; top: -70px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      line-height: 1.02; margin: 10px 0 12px; letter-spacing: -.04em;
+    }
+    .grid { display: grid; gap: 18px; }
+    .card {
+      position: relative; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 20px; padding: 28px 30px 30px 30px;
+      box-shadow: 0 10px 28px rgba(16, 24, 40, .055);
+    }
+    h2 { margin: 0 0 18px; font-size: 1.45rem; letter-spacing: -.02em; color: #182033; }
+    h3, h4 { font-weight: normal; margin: 8px 0; }
+    
+    .callout {
+      background-color: #ffffff;
+      border-left: 5px solid #0066cc;
+      padding: 15px;
+      margin: 12px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .callout h2 { color: #0047AB; }
+    
+    .formula-box {
+      background-color: var(--formula);
+      border-left: 4px solid #3b82f6;
+      padding: 14px 18px;
+      margin: 12px 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+
+    button {
+      border: 0; border-radius: 12px; background: #4f46e5; color: white;
+      font: inherit; font-weight: 700; padding: 12px 18px; cursor: pointer;
+      margin: 0 0 20px; box-shadow: 0 8px 20px #4f46e526;
+    }
+    button:hover { background: #3730a3; }
+
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 12px; }
+
+    .geogebra-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #4f46e5;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .geogebra-link:hover { text-decoration: underline; }
+
+    table.deriv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table.deriv-table th, table.deriv-table td {
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    table.deriv-table th {
+      background-color: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .wrapper { padding: 18px 12px 40px; }
+      .card { padding: 24px 18px; }
+    }
+    @media print {
+      body { background: white; }
+      .wrapper { max-width: none; padding: 0; }
+      .hero, .card { box-shadow: none; break-inside: avoid; }
+      button { display: none; }
+    }
+    .btn-tornar { display:inline-block; margin:0 12px 20px 0; padding:12px 18px; border-radius:12px;
+      background:#eef0ff; color:#4f46e5; font-weight:700; text-decoration:none; }
+    .btn-tornar:hover { background:#e0e3ff; }
+    @media print { .btn-tornar { display:none; } }
+  </style>
+</head>
+<body>
+
+<main class="wrapper">
+  <header class="hero">
+    <h1>Funció Derivada i aplicacions.</h1>
+  </header>
+
+  <a href="index.html" class="btn-tornar">&larr; Tornar a l'índex</a>
+  <button class="btn-imprimir" onclick="window.print()">
+    🖨️ Descarrega el temari en PDF
+  </button>
+
+  <div class="grid">
+    
+    <!-- Secció 1: Concepte i interpretació geomètrica -->
+    <section class="card">
+      <h2>1. Concepte de Derivada i Interpretació Geomètrica</h2>
+      
+      <h4><strong>Taxa de variació mitjana (TVM) de <i>f</i>(<i>x</i>) a l’interval [<i>a</i>, <i>b</i>]:</strong></h4>
+      <div class="formula-box">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <msub><mo>&Delta;</mo><mrow><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo></mrow></msub>
+          <mo>=</mo>
+          <mfrac>
+            <mrow><mi>f</mi><mi>(</mi><mi>b</mi><mi>)</mi><mo>&minus;</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow>
+            <mrow><mi>b</mi><mo>&minus;</mo><mi>a</mi></mrow>
+          </mfrac>
+        </math>
+      </div>
+
+      <p>La derivada d'una funció <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> és aquella funció, denotada per <strong><math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></math></strong>, que associa a cada valor de <i>x</i> la rapidesa de canvi de la funció original en aquest punt (la seva <strong>taxa de variació instantània</strong>):</p>
+
+      <div class="formula-box">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+          <mrow>
+            <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi>
+            <mo>=</mo>
+            <munder><mo>lim</mo><mrow><mi>b</mi><mo>&rarr;</mo><mi>x</mi></mrow></munder>
+            <mfrac>
+              <mrow><mi>f</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>&minus;</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow>
+              <mrow><mi>b</mi><mo>&minus;</mo><mi>x</mi></mrow>
+            </mfrac>
+            <mo>=</mo>
+            <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+            <mfrac>
+              <mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>&minus;</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow>
+              <mi>h</mi>
+            </mfrac>
+          </mrow>
+        </math>
+      </div>
+
+      <div class="callout">
+        <span style="color: #0047AB; font-size: 1.15em;"><strong>Interpretació Geomètrica:</strong></span>
+        <p>En cada punt, la derivada coincideix amb el <strong>pendent de la recta tangent</strong> a la gràfica en aquest punt. Per a <math><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub></math>, l’equació de la recta tangent és:</p>
+        <div class="formula-box">
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <mi>y</mi><mo>&minus;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo>
+            <mo>=</mo>
+            <msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo>
+            <mo>(</mo><mi>x</mi><mo>&minus;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo>
+          </math>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Si <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>:</strong> <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> és <strong>creixent</strong> en <math><msub><mi>x</mi><mn>0</mn></msub></math>.</li>
+        <li><strong>Si <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>&lt;</mo><mn>0</mn></math>:</strong> <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> és <strong>decreixent</strong> en <math><msub><mi>x</mi><mn>0</mn></msub></math>.</li>
+        <li><strong>Si <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>0</mn></math>:</strong> <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> té un <strong>punt estacionari</strong> en <math><msub><mi>x</mi><mn>0</mn></msub></math> (un màxim relatiu, un mínim relatiu o un punt d’inflexió de tangent horitzontal).</li>
+      </ul>
+
+      <a href="https://www.geogebra.org/classic/dz3edqaa" target="_blank" class="geogebra-link">📌 Visualitza la interpretació geomètrica a GeoGebra</a>
+    </section>
+
+    <!-- Secció 2: Derivades segons la definició -->
+    <section class="card">
+      <h2>2. Deducció de Derivades segons la definició</h2>
+      
+      <ul>
+        <li>
+          <strong>Funció constant <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>k</mi></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mi>k</mi><mo>&minus;</mo><mi>k</mi></mrow><mi>h</mi></mfrac>
+              <mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mn>0</mn><mi>h</mi></mfrac><mo>=</mo><mn>0</mn>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció identitat <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>&minus;</mo><mi>x</mi></mrow><mi>h</mi></mfrac>
+              <mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mi>h</mi><mi>h</mi></mfrac><mo>=</mo><mn>1</mn>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció inversa <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mi>h</mi></mrow></mfrac><mo>&minus;</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><mi>h</mi></mfrac>
+              <mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mi>x</mi><mo>&minus;</mo><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mrow><mi>h</mi><mo>&middot;</mo><mi>x</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mfrac>
+              <mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mo>&minus;</mo><mi>h</mi></mrow><mrow><mi>h</mi><mo>&middot;</mo><mi>x</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow></mfrac>
+              <mo>=</mo>
+              <mo>&minus;</mo><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció arrel quadrada <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msqrt><mi>x</mi></msqrt></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><msqrt><mi>x</mi><mo>+</mo><mi>h</mi></msqrt><mo>&minus;</mo><msqrt><mi>x</mi></msqrt></mrow><mi>h</mi></mfrac>
+              <mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mo>(</mo><msqrt><mi>x</mi><mo>+</mo><mi>h</mi></msqrt><mo>&minus;</mo><msqrt><mi>x</mi></msqrt><mo>)</mo><mo>(</mo><msqrt><mi>x</mi><mo>+</mo><mi>h</mi></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow><mrow><mi>h</mi><mo>(</mo><msqrt><mi>x</mi><mo>+</mo><mi>h</mi></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt><mo>)</mo></mrow></mfrac>
+              <mo>=</mo>
+              <mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció potència <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mi>n</mi></msup></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo></mrow><mi>n</mi></msup><mo>&minus;</mo><msup><mi>x</mi><mi>n</mi></msup></mrow><mi>h</mi></mfrac>
+              <mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mi>n</mi><mo>&middot;</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>&minus;</mo><mn>1</mn></mrow></msup><mi>h</mi><mo>+</mo><mfrac><mrow><n>n</n><mo>(</mo><mi>n</mi><mo>&minus;</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac><msup><mi>x</mi><mrow><mi>n</mi><mo>&minus;</mo><mn>2</mn></mrow></msup><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><mo>&hellip;</mo><mo>+</mo><msup><mi>h</mi><mi>n</mi></msup></mrow><mi>h</mi></mfrac>
+              <mo>=</mo>
+              <mi>n</mi><mo>&middot;</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>&minus;</mo><mn>1</mn></mrow></msup>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Suma de funcions <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>j</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>&minus;</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>h</mi></mfrac>
+              <mo>+</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mi>j</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>&minus;</mo><mi>j</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>h</mi></mfrac>
+              <mo>=</mo>
+              <msup><mi>g</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>+</mo><msup><mi>j</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Producte per una constant <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>k</mi><mo>&middot;</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <mi>k</mi><mo>&middot;</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mfrac><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>)</mo><mo>&minus;</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mi>h</mi></mfrac>
+              <mo>=</mo>
+              <mi>k</mi><mo>&middot;</mo><msup><mi>g</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció logaritme neperià <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>ln</mo><mo>(</mo><mi>x</mi><mo>)</mo></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <munder><mo>lim</mo><mrow><mi>h</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder>
+              <mo>ln</mo>
+              <msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>h</mi><mi>x</mi></mfrac><mo>)</mo></mrow><mfrac><mn>1</mn><mi>h</mi></mfrac></msup>
+              <mo>=</mo>
+              <mo>ln</mo><mrow><mo>(</mo><msup><mi>e</mi><mfrac><mn>1</mn><mi>x</mi></mfrac></msup><mo>)</mo></mrow>
+              <mo>=</mo>
+              <mfrac><mn>1</mn><mi>x</mi></mfrac>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció logaritme en base <i>a</i>:</strong> <math><mi>f</mi><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo><msub><mo>log</mo><mi>a</mi></msub><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo><mfrac><mrow><mo>ln</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mo>ln</mo><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac></math>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo>
+              <mfrac><mn>1</mn><mrow><mo>ln</mo><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac><mo>&middot;</mo><mfrac><mn>1</mn><mi>x</mi></mfrac>
+            </math>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Secció 3: Regla de la Cadena -->
+    <section class="card">
+      <h2>3. Regla de la Cadena</h2>
+      <p>Per a la composició de funcions <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></math>:</p>
+      
+      <div class="formula-box">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+          <mrow>
+            <msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo>
+            <mo>=</mo>
+            <msup><mi>g</mi><mo>&prime;</mo></msup><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo>
+            <mo>&middot;</mo>
+            <msup><mi>u</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo>
+          </mrow>
+        </math>
+      </div>
+
+      <h4><strong>Composició de tres funcions:</strong></h4>
+      <p>Si <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>)</mo></math>:</p>
+      <div class="formula-box">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo>
+          <mo>=</mo>
+          <msup><mi>g</mi><mo>&prime;</mo></msup><mo>(</mo><mi>u</mi><mo>(</mo><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>)</mo>
+          <mo>&middot;</mo>
+          <msup><mi>u</mi><mo>&prime;</mo></msup><mo>(</mo><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo>
+          <mo>&middot;</mo>
+          <msup><mi>v</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo>
+        </math>
+      </div>
+    </section>
+
+    <!-- Secció 4: Derivació Logarítmica -->
+    <section class="card">
+      <h2>4. Derivació Logarítmica</h2>
+      <p>Tècnica utilitzada per deduir regles de derivació o derivar funcions complexes prenent logaritmes neperians a ambdós costats:</p>
+
+      <ul>
+        <li>
+          <strong>Producte de funcions <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>&middot;</mo><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <mo>ln</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>ln</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mo>ln</mo><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo>
+              </mrow>
+            </math>
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <mfrac><mrow><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac>
+                <mo>=</mo>
+                <mfrac><mrow><msup><mi>g</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac>
+                <mo>+</mo>
+                <mfrac><mrow><msup><mi>h</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac>
+                <mo>&rArr;</mo>
+                <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi>
+                <mo>=</mo>
+                <msup><mi>g</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>&middot;</mo><mi>h</mi><mi>(</mi><mi>x</mi><mi>)</mi>
+                <mo>+</mo>
+                <mi>g</mi><mi>(</mi><mi>x</mi><mi>)</mi><mo>&middot;</mo><msup><mi>h</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi>
+              </mrow>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Quocient de funcions <math><mi>f</mi><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo><mfrac><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <mo>ln</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>ln</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>&minus;</mo><mo>ln</mo><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo>
+              </mrow>
+            </math>
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi>
+                <mo>=</mo>
+                <mfrac>
+                  <mrow><msup><mi>g</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>&middot;</mo><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>&minus;</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>&middot;</mo><msup><mi>h</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow>
+                  <msup><mrow><mo>(</mo><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup>
+                </mfrac>
+              </mrow>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció exponencial exponencial <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mo>ln</mo><mi>f</mi><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo><mi>x</mi><mo>&middot;</mo><mo>ln</mo><mi>(</mi><mi>e</mi><mi>)</mi><mo>=</mo><mi>x</mi>
+              <mo>&rArr;</mo>
+              <mfrac><mrow><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mn>1</mn>
+              <mo>&rArr;</mo>
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció exponencial general <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>a</mi><mi>x</mi></msup></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mo>ln</mo><mi>f</mi><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo><mi>x</mi><mo>&middot;</mo><mo>ln</mo><mi>(</mi><mi>a</mi><mi>)</mi>
+              <mo>&rArr;</mo>
+              <mfrac><mrow><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mo>ln</mo><mi>(</mi><mi>a</mi><mi>)</mi>
+              <mo>&rArr;</mo>
+              <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>=</mo><mo>ln</mo><mi>(</mi><mi>a</mi><mi>)</mi><mo>&middot;</mo><msup><mi>a</mi><mi>x</mi></msup>
+            </math>
+          </div>
+        </li>
+
+        <li>
+          <strong>Funció potencio-exponencial <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>[</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></msup></math>:</strong>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <mo>ln</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>&middot;</mo><mo>ln</mo><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo>
+              </mrow>
+            </math>
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <msup><mi>f</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi>
+                <mo>=</mo>
+                <msup><mrow><mo>[</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mrow><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></msup>
+                <mo>&middot;</mo>
+                <mfenced open="[" close="]">
+                  <mrow>
+                    <msup><mi>v</mi><mo>&prime;</mo></msup><mi>(</mi><mi>x</mi><mi>)</mi><mo>&middot;</mo><mo>ln</mo><mi>(</mi><mi>u</mi><mi>(</mi><mi>x</mi><mi>)</mi><mi>)</mi>
+                    <mo>+</mo>
+                    <mi>v</mi><mi>(</mi><mi>x</mi><mi>)</mi><mo>&middot;</mo><mfrac><mrow><msup><mi>u</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac>
+                  </mrow>
+                </mfenced>
+              </mrow>
+            </math>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Secció 5: Taula Resum de Derivades -->
+    <section class="card">
+      <h2>5. Resum: Taula de Derivades Inmediates i Compostes</h2>
+      
+      <table class="deriv-table">
+        <thead>
+          <tr>
+            <th>Tipus</th>
+            <th>Funció Simple <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math></th>
+            <th>Derivada <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></math></th>
+            <th>Funció Composta <math><mi>f</mi><mo>(</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo></math></th>
+            <th>Derivada <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></math></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Constant</strong></td>
+            <td><math><mi>k</mi></math></td>
+            <td><math><mn>0</mn></math></td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td><strong>Potència</strong></td>
+            <td><math><msup><mi>x</mi><mi>n</mi></msup></math></td>
+            <td><math><mi>n</mi><mo>&middot;</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>&minus;</mo><mn>1</mn></mrow></msup></math></td>
+            <td><math><msup><mi>u</mi><mi>n</mi></msup></math></td>
+            <td><math><mi>n</mi><mo>&middot;</mo><msup><mi>u</mi><mrow><mi>n</mi><mo>&minus;</mo><mn>1</mn></mrow></msup><mo>&middot;</mo><msup><mi>u</mi><mo>&prime;</mo></msup></math></td>
+          </tr>
+          <tr>
+            <td><strong>Arrel Quadrat</strong></td>
+            <td><math><msqrt><mi>x</mi></msqrt></math></td>
+            <td><math><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow></mfrac></math></td>
+            <td><math><msqrt><mi>u</mi></msqrt></math></td>
+            <td><math><mfrac><msup><mi>u</mi><mo>&prime;</mo></msup><mrow><mn>2</mn><msqrt><mi>u</mi></msqrt></mrow></mfrac></math></td>
+          </tr>
+          <tr>
+            <td><strong>Exponencial base<math><mi>e</mi></math></strong></td>
+            <td><math><msup><mi>e</mi><mi>x</mi></msup></math></td>
+            <td><math><msup><mi>e</mi><mi>x</mi></msup></math></td>
+            <td><math><msup><mi>e</mi><mi>u</mi></msup></math></td>
+            <td><math><msup><mi>u</mi><mo>&prime;</mo></msup><mo>&middot;</mo><msup><mi>e</mi><mi>u</mi></msup></math></td>
+          </tr>
+          <tr>
+            <td><strong>Exponencial base<math><mi>a</mi></math></strong></td>
+            <td><math><msup><mi>a</mi><mi>x</mi></msup></math></td>
+            <td><math><msup><mi>a</mi><mi>x</mi></msup><mo>&middot;</mo><mo>ln</mo><mo>(</mo><mi>a</mi><mo>)</mo></math></td>
+            <td><math><msup><mi>a</mi><mi>u</mi></msup></math></td>
+            <td><math><msup><mi>u</mi><mo>&prime;</mo></msup><mo>&middot;</mo><msup><mi>a</mi><mi>u</mi></msup><mo>&middot;</mo><mo>ln</mo><mo>(</mo><mi>a</mi><mo>)</mo></math></td>
+          </tr>
+          <tr>
+            <td><strong>Logaritme Neperià</strong></td>
+            <td><math><mo>ln</mo><mo>(</mo><mi>x</mi><mo>)</mo></math></td>
+            <td><math><mfrac><mn>1</mn><mi>x</mi></mfrac></math></td>
+            <td><math><mo>ln</mo><mo>(</mo><mi>u</mi><mo>)</mo></math></td>
+            <td><math><mfrac><msup><mi>u</mi><mo>&prime;</mo></msup><mi>u</mi></mfrac></math></td>
+          </tr>
+          <tr>
+            <td><strong>Logaritme Base <math><mi>a</mi></math></strong></td>
+            <td><math><msub><mo>log</mo><mi>a</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></math></td>
+            <td><math><mfrac><mn>1</mn><mrow><mi>x</mi><mo>&middot;</mo><mo>ln</mo><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac></math></td>
+            <td><math><msub><mo>log</mo><mi>a</mi></msub><mo>(</mo><mi>u</mi><mo>)</mo></math></td>
+            <td><math><mfrac><msup><mi>u</mi><mo>&prime;</mo></msup><mrow><mi>u</mi><mo>&middot;</mo><mo>ln</mo><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac></math></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+<!-- Secció 6: Representació gràfica de funcions -->
+    <section class="card">
+      <h2>6. Aplicació 1: Representació Gràfica de Funcions</h2>
+
+      <ol>
+        <li>
+          <strong>Domini i discontinuïtats:</strong>
+          <p>Es troba el domini <math><mtext>Dom</mtext><mo>(</mo><mi>f</mi><mo>)</mo></math> i s'estudien els punts de discontinuïtat (valors que no pertanyen al domini o punts de canvi de definició en funcions a trossos).</p>
+        </li>
+
+        <li>
+          <strong>Simetries i punts de tall amb els eixos:</strong>
+          <ul>
+            <li><strong>Simetria parell</strong> (simètrica respecte de l'eix vertical <i>OY</i>): si i només si <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mo>&minus;</mo><mi>x</mi><mo>)</mo></math>.</li>
+            <li><strong>Simetria senar</strong> (simètrica respecte de l'origen <i>O</i>): si i només si <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>&minus;</mo><mi>f</mi><mo>(</mo><mo>&minus;</mo><mi>x</mi><mo>)</mo></math>.</li>
+            <li><strong>Tall amb l'eix <i>OY</i>:</strong> Substituir <math><mi>x</mi><mo>=</mo><mn>0</mn></math> i calcular <math><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo></math> &rarr; Punt <math><mi>P</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>f</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>)</mo></math>.</li>
+            <li><strong>Tall amb l'eix <i>OX</i>:</strong> Substituir <math><mi>y</mi><mo>=</mo><mn>0</mn></math> i aïllar <i>x</i> de l'equació <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></math> &rarr; Punts <math><mi>Q</mi><mo>(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo>)</mo></math> (pot haver-hi més d'un).</li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Asímptotes:</strong>
+          <ul>
+            <li>
+              <strong>Asímptota vertical:</strong> La recta <math><mi>x</mi><mo>=</mo><mi>a</mi></math> ho és si:
+              <div class="formula-box">
+                <math xmlns="http://www.w3.org/1998/Math/MathML">
+                  <munder><mo>lim</mo><mrow><mi>x</mi><mo>&rarr;</mo><mi>a</mi></mrow></munder>
+                  <mi>f</mi><mi>(</mi><mi>x</mi><mi>)</mi>
+                  <mo>=</mo>
+                  <mo>&plusmn;</mo><mo>&infin;</mo>
+                </math>
+              </div>
+              (Correspon a una discontinuïtat asimptòtica).
+            </li>
+            <li>
+              <strong>Asímptota horitzontal:</strong> La recta <math><mi>y</mi><mo>=</mo><mi>b</mi></math> ho és si:
+              <div class="formula-box">
+                <math xmlns="http://www.w3.org/1998/Math/MathML">
+                  <munder><mo>lim</mo><mrow><mi>x</mi><mo>&rarr;</mo><mo>&plusmn;</mo><mo>&infin;</mo></mrow></munder>
+                  <mi>f</mi><mi>(</mi><mi>x</mi><mi>)</mi>
+                  <mo>=</mo>
+                  <mi>b</mi>
+                </math>
+              </div>
+            </li>
+            
+          </ul>
+        </li>
+
+        <li>
+          <strong>Intervals de creixement. Màxims i mínims relatius:</strong>
+          <p>Sigui <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> una funció derivable:</p>
+          <ul>
+            <li>Sempre que <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>, la funció és <strong>creixent</strong>.</li>
+            <li>Sempre que <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn></math>, la funció és <strong>decreixent</strong>.</li>
+            <li>Sempre que <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>, la funció té un <strong>punt estacionari</strong> (màxim relatiu, mínim relatiu o punt d'inflexió de tangent horitzontal).</li>
+          </ul>
+        </li>
+
+        <li>
+          <strong>Intervals de curvatura. Punts d'inflexió:</strong>
+          <p>Sigui <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> una funció derivable dues vegades:</p>
+          <ul>
+            <li>Sempre que <math><msup><mi>f</mi><mo>&prime;&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>, la funció és <strong>còncava</strong> (<math><mo>&cup;</mo></math>).</li>
+            <li>Sempre que <math><msup><mi>f</mi><mo>&prime;&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn></math>, la funció és <strong>convexa</strong> (<math><mo>&cap;</mo></math>).</li>
+            <li>Sempre que <math><msup><mi>f</mi><mo>&prime;&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>, la funció té un <strong>punt d'inflexió</strong> (canvi de curvatura).</li>
+          </ul>
+
+          <div class="callout">
+            <p><strong>Criteri de la segona derivada:</strong> Si tenim un punt estacionari (<math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>0</mn></math>):</p>
+            <ul>
+              <li>Si <math><msup><mi>f</mi><mo>&prime;&prime;</mo></msup><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>&gt;</mo><mn>0</mn></math> &rarr; és un <strong>mínim relatiu</strong>.</li>
+              <li>Si <math><msup><mi>f</mi><mo>&prime;&prime;</mo></msup><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>&lt;</mo><mn>0</mn></math> &rarr; és un <strong>màxim relatiu</strong>.</li>
+              <li>Si <math><msup><mi>f</mi><mo>&prime;&prime;</mo></msup><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>0</mn></math> &rarr; pot ser un <strong>punt d'inflexió de tangent horitzontal</strong>.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Secció 7: Optimització -->
+    <section class="card">
+      <h2>7. Aplicació 2:  Optimització</h2>
+
+      <div class="callout">
+        <span style="color: #0047AB; font-size: 1.15em;"><strong>Màxims i Mínims Absoluts</strong></span>
+        <p>Sigui <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> una funció contínua en <math><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo></math> i derivable en <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>, existeix almenys un valor <strong>màxim absolut</strong> i un <strong>mínim absolut</strong> de <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> en <math><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo></math>.</p>
+        <p>Aquests extrems absoluts es troben als extrems de l’interval <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>)</mo></math>, <math><mo>(</mo><mi>b</mi><mo>,</mo><mi>f</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>)</mo></math> o als punts estacionaris <math><mo>(</mo><mi>c</mi><mo>,</mo><mi>f</mi><mo>(</mo><mi>c</mi><mo>)</mo><mo>)</mo></math> amb <math><mi>c</mi><mo>&in;</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> tal que <math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>c</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>.</p>
+      </div>
+      <h3><strong>Passos per resoldre problemes d'optimització:</strong></h3>
+      <ol>
+        <li>Llegim l'enunciat per identificar clarament les <strong>dades</strong> i les <strong>incògnites</strong>.</li>
+        <li>Trobem la <strong>funció a optimitzar</strong> (sovint depèn de dues variables).</li>
+      <div class="callout">
+            <p><strong>Si té dues variables</strong> 
+            <ul>
+              <li>Trobem la <strong>relació o condició</strong> entre les dues variables per poder aïllar-ne una en funció de l'altra.</li>
+              <li>Transformem la funció en una <strong>funció d'una sola variable</strong>.</li>
+            </ul>
+          </div>
+        <li>Busquem el <strong>domini</strong> d'aquesta funció (els valors que pot prendre la variable per sentit comú o per les condicions de l'enunciat).</li>
+        <li>Derivem la funció i l'<strong>igualem a 0</strong> (<math><msup><mi>f</mi><mo>&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>) per trobar els punts crítics. Identifiquem si són màxims o mínims mitjançant l'estudi del creixement o de la segona derivada (<math><msup><mi>f</mi><mo>&prime;&prime;</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></math>).</li>
+        <li>Tornem a llegir l'enunciat per <strong>respondre exactament</strong> al que ens demanen.</li>
+      </ol>
+    </section>
+
+ 
+  </div>
+</main>
+
+</body>
+</html>
