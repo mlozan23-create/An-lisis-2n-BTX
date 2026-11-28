@@ -1,2 +1,2 @@
-# An-lisis-2n-BTX
+# Anàlisis-2n-BTX
 Resum anàlisis 2n BTX
